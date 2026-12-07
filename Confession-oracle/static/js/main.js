@@ -24,32 +24,6 @@ if (enterBtn) {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 if (confessionForm && confessionInput) { //CHECK form and date entered
     confessionForm.addEventListener("submit", async (event) => {
         event.preventDefault();
