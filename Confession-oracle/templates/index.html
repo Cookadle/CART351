@@ -11,27 +11,37 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <title>The Confession Oracle</title>
 </head>
-
 <body>
-  <header></header>
 
-  <main class="container">
-    <h1>Confess to us something you never said, oh you fortunate one.</h1>
+ <main id="app"><!---->
+
+<!--STAGE 1-->
+ <section class="stage active" id="stage-threshold">
+      <h1>The Confession Oracle</h1>
+      <p class="whisper">The oracle gives nothing without taking first.</p>
+      <button id="enter-btn" type="button">Enter</button>
+    </section>
+
+<!--STAGE 2-->
+  <section class="stage" id="stage-confession">
+    <h2>Confess to us something you never said, oh you fortunate one.</h2>
 
     <form id="confession-form">
       <label for="confession-input">Your confession dear... </label>
       <textarea id="confession-input" name="text" rows="4" maxlength="500"
         placeholder="Tell me a secret,a sin ,a regret...." required></textarea>
-
       <button type="submit"> Confess! </button>
     </form>
+
     <p id="status-message" aria-live="polite"></p>
+</section>
 
-    <section id="oracle-section">
-      <button type="button" id="oracle-button"> Seek fortune from the all-knowing seer ,the Oracle.</button>
+ <section class="stage" id="stage-oracle">
+ <h2>The oracle answers.</h2>
+      <button id="oracle-button" type="button"> Seek fortune from the all-knowing seer ,the Oracle.</button>
       <div id="oracle-output" aria-live="polite"></div>
-
     </section>
+    
   </main>
 
   <footer>

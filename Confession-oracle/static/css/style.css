@@ -1,24 +1,51 @@
+:root {
+  --bg: #0a0a0a;          
+  --text: #d8d2c4;       
+  --muted: #7d786d;       
+  --line: #3a3733;        
+  --fade-time: 0.9s;      /* how long a stage takes to fade */
+}
 * {
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
+margin: 0;
   min-height: 100vh;
+  padding: 24px;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 24px;
-  font-family: system-ui, -apple-system, sans-serif;
-  background-color: #f6f4f0;
-  color: #1f1f1f;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Roboto", sans-serif;
+  line-height: 1.6;
 }
 
-.container {
+/*STAGE*/
+#app {
+  display: grid;
   width: 100%;
   max-width: 560px;
 }
+
+.stage {
+  grid-area: 1 / 1;
+  text-align: center;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: opacity var(--fade-time) ease, visibility var(--fade-time);
+}
+
+.stage.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+/*ENDSTAGE*/
 
 h1 {
   margin-top: 0;
@@ -26,14 +53,19 @@ h1 {
   font-size: 2rem;
   line-height: 1.2;
 }
+h2 {
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
 
 #confession-form {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
+  align-items:center;
+  gap: 16px;
   max-width: 560px;
-  gap: 12px;
 }
 
 label {
@@ -49,6 +81,7 @@ textarea {
   font-family: inherit;
   font-size: 1rem;
   line-height: 1.5;
+  color: #141414;
   border: 1px solid #bdb7ae;
   border-radius: 8px;
   resize: vertical;
@@ -65,11 +98,12 @@ button {
   padding: 10px 20px;
   font-size: 1rem;
   font-weight: 600;
-  border: none;
+  border:1px solid var(--muted);
   border-radius: 8px;
   background-color: #1f1f1f;
   color: #ffffff;
   cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
 }
 
 button:hover {
@@ -88,5 +122,5 @@ button:hover {
   margin-top: 28px;
   font-size: 0.85rem;
   line-height: 1.4;
-  color: #5c5852;
+  color: var(--muted);
 }

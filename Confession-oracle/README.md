@@ -33,7 +33,13 @@ Hidden hesitation n keys tracking
 Wall of confessions 
 https://github.com/phildp/word-cloud
 
+https://github.com/Tarun9105/confession-app
+
 movement and distortion effects for p5.js
 https://b2renger.github.io/p5js_typo/
 
 cd Confession-oracle - python app.py    
+
+https://github.com/SeakMengs/Confession-Web (MONGODB)
+
+https://piccalil.li/blog/a-pragmatic-guide-to-modern-css-colours-part-two/(CSS)
