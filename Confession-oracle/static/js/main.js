@@ -1,8 +1,54 @@
+const enterBtn = document.getElementById("enter-btn");
 const confessionForm = document.getElementById("confession-form");
 const confessionInput = document.getElementById("confession-input");
 const statusMessage = document.getElementById("status-message");
 const oracleButton = document.getElementById("oracle-button");
 const oracleOutput = document.getElementById("oracle-output");
+
+//stage get put into list
+const stages = document.querySelectorAll(".stage");
+
+//STAGE SWITCHING
+function showStage(name) {
+    stages.forEach((stage) => {
+
+        stage.classList.toggle("active", stage.id === "stage-" + name);
+    });
+}
+
+//Enter btn +jump into confession
+if (enterBtn) {
+    enterBtn.addEventListener("click", () => {
+        showStage("confession");
+    });
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 if (confessionForm && confessionInput) { //CHECK form and date entered
     confessionForm.addEventListener("submit", async (event) => {
@@ -12,7 +58,7 @@ if (confessionForm && confessionInput) { //CHECK form and date entered
         const text = confessionInput.value.trim();
         if (!text) {
             if (statusMessage) {
-                statusMessage.textContent = "Please write a confession first.";
+                statusMessage.textContent = "The oracle cannot hear silence.";
             }
             return;
         }
@@ -30,9 +76,8 @@ if (confessionForm && confessionInput) { //CHECK form and date entered
             //confession saved and okay 
             if (response.status === 201) {
                 confessionInput.value = ""; //reset text 4 next confession
-                if (statusMessage) {
-                    statusMessage.textContent = "Confession whispered to thy oracle.";
-                }
+                statusMessage.textContent = "";
+                showStage("oracle"); //move on to the next room
             } else if (statusMessage) {
                 statusMessage.textContent = data.error || "Could not save thy confession.";
             }
@@ -44,6 +89,8 @@ if (confessionForm && confessionInput) { //CHECK form and date entered
     });
 }
 
+
+
 if (oracleButton && oracleOutput) {
     oracleButton.addEventListener("click", async () => {
         oracleOutput.textContent = "Listening to thy oracle...";
@@ -54,15 +101,16 @@ if (oracleButton && oracleOutput) {
             const data = await response.json();
 
             if (response.status === 200) {
-                const fortuneBlock = data.fortune
-                    ? `<p class="oracle-fortune"><strong>Fortune:</strong> ${data.fortune}</p>`
-                    : "";
-                //echoed status
-                oracleOutput.innerHTML = `
-          ${fortuneBlock} 
-          <blockquote class="oracle-confession">"${data.text}"</blockquote>
-          <small>Echoed ${data.times_given} time(s)</small>
-        `;
+                const quote = document.createElement("blockquote");
+        quote.className = "oracle-confession";
+        quote.textContent = data.text;
+
+        const echoes = document.createElement("small");
+        echoes.textContent = "Echoed " + data.times_given + " time(s)";
+
+        oracleOutput.textContent = "";
+        oracleOutput.appendChild(quote);
+        oracleOutput.appendChild(echoes);
             } else {
                 oracleOutput.textContent = data.error || "Could not reach thy oracle.";
             }
