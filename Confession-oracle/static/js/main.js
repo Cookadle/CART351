@@ -1,12 +1,22 @@
 const enterBtn = document.getElementById("enter-btn");
 const confessionForm = document.getElementById("confession-form");
 const confessionInput = document.getElementById("confession-input");
+
 const statusMessage = document.getElementById("status-message");
+
+
 const oracleButton = document.getElementById("oracle-button");
 const oracleOutput = document.getElementById("oracle-output");
+
+
 const tollScroll = document.getElementById("toll-scroll");//scrolling terms
 const tollHint = document.getElementById("toll-hint");//finsih scrolling aka arrived to end
 const agreeBtn = document.getElementById("agree-btn"); //
+
+const offeringQuestion = document.getElementById("offering-question");
+const offeringInput = document.getElementById("offering-input");
+const offeringStatus = document.getElementById("offering-status");
+const offeringBtn = document.getElementById("offering-btn");
 
 //stage get put into list
 const stages = document.querySelectorAll(".stage");
@@ -25,7 +35,8 @@ const collected = {
         time_spent_ms: 0,
         scroll_events: 0,
         scrolled_up: 0
-    }
+    },
+    offerings: []
 };
 
 let tollStartTime = null;
@@ -65,7 +76,7 @@ if (tollScroll && agreeBtn) {
         //clculate total milliseconds spent on terms
         collected.toll.time_spent_ms = Date.now() - tollStartTime;
         console.log("Secret data:", collected);
-        showStage("confession");
+       startOfferings();   //go to questions
     });
 }
 
@@ -138,4 +149,64 @@ if (oracleButton && oracleOutput) {
             oracleOutput.textContent = "Network error! Check that Flask is running.";
         }
     });
+}
+
+//questions answer become offering=data
+const offeringQuestions = [
+ "Your first name? There's no need to lie :)",
+  "What is something you pretended to like only because your crush or friend did?",
+  "The last time you lied ?",
+  "What are you afraid people will realize if they look too closely at you?"
+];
+
+let currentOffering = 0;        
+let offeringStartTime = null;  
+
+//show current question and start hesitation time
+function showOffering() {
+  offeringQuestion.textContent = offeringQuestions[currentOffering];
+  offeringInput.value = "";
+  offeringStatus.textContent = "";
+  offeringStartTime = Date.now();   //clock start
+  offeringInput.focus();          
+}
+
+// call to show questions
+function startOfferings() {
+  currentOffering = 0;
+  showStage("offerings");
+  showOffering();
+}
+
+if (offeringBtn && offeringInput) {
+  offeringBtn.addEventListener("click", () => {
+    const answer = offeringInput.value.trim();
+
+    //no empty answers allowed safeguard process
+    if (answer === "") {
+      offeringStatus.textContent = "The oracle does not give without taking.";
+      return;
+    }
+
+    //save answer n hesitation time
+    collected.offerings.push({
+      question: offeringQuestions[currentOffering],
+      answer: answer,
+      hesitation_ms: Date.now() - offeringStartTime
+    });
+
+    currentOffering++;
+
+    if (currentOffering < offeringQuestions.length) {
+      showOffering();
+    } else {
+      console.log("Hidden data so far:", collected);
+      showStage("confession");
+    }
+  });
+  offeringInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      offeringBtn.click();
+    }
+  });
 }
