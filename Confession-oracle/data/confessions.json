@@ -52,7 +52,7 @@
     "id": 8,
     "text": "I kinda like the fart machine sound",
     "timestamp": "2026-11-16T13:41:30.953802",
-    "times_given": 2,
+    "times_given": 3,
     "ratings": []
   },
   {
@@ -73,7 +73,7 @@
     "id": 11,
     "text": "My cat got a bite mark on his ass",
     "timestamp": "2026-11-16T13:49:19.911749",
-    "times_given": 0,
+    "times_given": 1,
     "ratings": []
   },
   {
@@ -122,7 +122,7 @@
     "id": 18,
     "text": "My cat has a crush on the upstairs cat.She hates every cat but love humans.",
     "timestamp": "2026-11-16T14:22:52.603954",
-    "times_given": 0,
+    "times_given": 1,
     "ratings": []
   },
   {
@@ -227,7 +227,7 @@
     "id": 33,
     "text": "HELOOOO",
     "timestamp": "2026-12-07T17:22:41.424629",
-    "times_given": 1,
+    "times_given": 2,
     "ratings": []
   },
   {
@@ -250,5 +250,105 @@
     "timestamp": "2026-12-07T21:58:30.727091",
     "times_given": 2,
     "ratings": []
+  },
+  {
+    "id": 37,
+    "text": "I fart therefore I am",
+    "timestamp": "2026-12-08T01:28:02.919403",
+    "times_given": 1,
+    "ratings": []
+  },
+  {
+    "id": 38,
+    "text": "I think therefore we fart?",
+    "timestamp": "2026-12-08T02:01:46.716884",
+    "times_given": 0,
+    "ratings": []
+  },
+  {
+    "id": 39,
+    "text": "I am tired I stayed up all night",
+    "timestamp": "2026-12-08T02:03:56.069831",
+    "times_given": 0,
+    "ratings": []
+  },
+  {
+    "id": 40,
+    "text": "I am sleepy but I will prevail",
+    "timestamp": "2026-12-08T02:08:45.673916",
+    "times_given": 0,
+    "ratings": []
+  },
+  {
+    "id": 41,
+    "text": "I LOVE BANGLES!",
+    "timestamp": "2026-12-08T02:12:05.190218",
+    "times_given": 0,
+    "ratings": [],
+    "metadata": {
+      "toll": {
+        "time_spent_s": 3,
+        "scroll_events": 11,
+        "scrolled_up": 0
+      },
+      "offerings": [
+        {
+          "question": "Your first name? There's no need to lie :)",
+          "answer": "Jen",
+          "hesitation_s": 4.2
+        },
+        {
+          "question": "What is something you pretended to like only because your crush or friend did?",
+          "answer": "Jen",
+          "hesitation_s": 4.3
+        },
+        {
+          "question": "The last time you lied ?",
+          "answer": "Jen",
+          "hesitation_s": 4.7
+        },
+        {
+          "question": "What are you afraid people will realize if they look too closely at you?",
+          "answer": "Hello",
+          "hesitation_s": 7
+        }
+      ]
+    }
+  },
+  {
+    "id": 42,
+    "text": "helllllooooooo world",
+    "timestamp": "2026-12-08T03:23:00.254678",
+    "times_given": 0,
+    "ratings": [],
+    "metadata": {
+      "toll": {
+        "time_spent_s": 5.4,
+        "scroll_events": 27,
+        "scrolled_up": 0
+      },
+      "offerings": [
+        {
+          "question": "Your first name? There's no need to lie :)",
+          "answer": "Jen",
+          "hesitation_s": 6.8
+        },
+        {
+          "question": "What is something you pretended to like only because your crush or friend did?",
+          "answer": "Jennnnn",
+          "hesitation_s": 3.3
+        },
+        {
+          "question": "The last time you lied ?",
+          "answer": "Jeeen",
+          "hesitation_s": 2.4
+        },
+        {
+          "question": "What are you afraid people will realize if they look too closely at you?",
+          "answer": "Jeeeeen",
+          "hesitation_s": 2.2
+        }
+      ]
+    }
   }
 ]

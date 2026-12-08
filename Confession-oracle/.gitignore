@@ -5,3 +5,4 @@ oracle/
 __pycache__/
 #os metadata (think of macosx bs you always see when you download sabine files )
 .DS_Store
+.env 

@@ -32,7 +32,7 @@ function showStage(name) {
 //secret data 
 const collected = {
     toll: {
-        time_spent_ms: 0,
+        time_spent_s: 0,
         scroll_events: 0,
         scrolled_up: 0
     },
@@ -73,10 +73,10 @@ if (tollScroll && agreeBtn) {
     });
 
     agreeBtn.addEventListener("click", () => {
-        //clculate total milliseconds spent on terms
-        collected.toll.time_spent_ms = Date.now() - tollStartTime;
-        console.log("Secret data:", collected);
-       startOfferings();   //go to questions
+        //clculate total seconds spent on terms
+        collected.toll.time_spent_s = Number(((Date.now() - tollStartTime) / 1000).toFixed(1));
+        console.log("Hidden data :", collected);
+        startOfferings();   //go to questions
     });
 }
 
@@ -99,7 +99,7 @@ if (confessionForm && confessionInput) { //CHECK form and date entered
             const response = await fetch("/confess", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ text }),
+                body: JSON.stringify({ text: text, metadata: collected }),
             });
             //parse data
             const data = await response.json();
@@ -153,60 +153,82 @@ if (oracleButton && oracleOutput) {
 
 //questions answer become offering=data
 const offeringQuestions = [
- "Your first name? There's no need to lie :)",
-  "What is something you pretended to like only because your crush or friend did?",
-  "The last time you lied ?",
-  "What are you afraid people will realize if they look too closely at you?"
+    "Your first name? There's no need to lie :)",
+    "What is something you pretended to like only because your crush or friend did?",
+    "The last time you lied ?",
+    "What are you afraid people will realize if they look too closely at you?"
 ];
 
-let currentOffering = 0;        
-let offeringStartTime = null;  
+let currentOffering = 0;
+let offeringStartTime = null;
 
 //show current question and start hesitation time
 function showOffering() {
-  offeringQuestion.textContent = offeringQuestions[currentOffering];
-  offeringInput.value = "";
-  offeringStatus.textContent = "";
-  offeringStartTime = Date.now();   //clock start
-  offeringInput.focus();          
+    offeringQuestion.textContent = offeringQuestions[currentOffering];
+    offeringInput.value = "";
+    offeringStatus.textContent = "";
+    offeringStartTime = Date.now();   //clock start
+    offeringInput.focus();
 }
 
 // call to show questions
 function startOfferings() {
-  currentOffering = 0;
-  showStage("offerings");
-  showOffering();
+    currentOffering = 0;
+    showStage("offerings");
+    showOffering();
 }
 
 if (offeringBtn && offeringInput) {
-  offeringBtn.addEventListener("click", () => {
-    const answer = offeringInput.value.trim();
+    offeringBtn.addEventListener("click", () => {
+        const answer = offeringInput.value.trim();
 
-    //no empty answers allowed safeguard process
-    if (answer === "") {
-      offeringStatus.textContent = "The oracle does not give without taking.";
-      return;
-    }
+        //no empty answers allowed safeguard process
+        if (answer === "") {
+            offeringStatus.textContent = "The oracle does not give without taking.";
+            return;
+        }
 
-    //save answer n hesitation time
-    collected.offerings.push({
-      question: offeringQuestions[currentOffering],
-      answer: answer,
-      hesitation_ms: Date.now() - offeringStartTime
+        //save answer n hesitation time in seconds
+        collected.offerings.push({
+            question: offeringQuestions[currentOffering],
+            answer: answer,
+            hesitation_s: Number(((Date.now() - offeringStartTime) / 1000).toFixed(1))
+        });
+
+        currentOffering++;
+
+        if (currentOffering < offeringQuestions.length) {
+            showOffering();
+        } else {
+            console.log("Hidden data:", collected);
+            showStage("confession");
+        }
     });
-
-    currentOffering++;
-
-    if (currentOffering < offeringQuestions.length) {
-      showOffering();
-    } else {
-      console.log("Hidden data so far:", collected);
-      showStage("confession");
-    }
-  });
-  offeringInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-      offeringBtn.click();
-    }
-  });
+    offeringInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+            offeringBtn.click();
+        }
+    });
 }
+
+
+// https://codepen.io/chalarangelo/pen/MWMdMaX
+let orbFrameId = null;
+let targetX = 50;
+let targetY = 50;
+
+function updateBackgroundOrbs() {
+  document.documentElement.style.setProperty("--mx", `${targetX.toFixed(1)}%`);
+  document.documentElement.style.setProperty("--my", `${targetY.toFixed(1)}%`);
+  orbFrameId = null; 
+}
+
+window.addEventListener("mousemove", (event) => {
+  // Convert pixel coordinates into percentages of the viewport
+  targetX = (event.clientX / window.innerWidth) * 100;
+  targetY = (event.clientY / window.innerHeight) * 100;
+
+  if (!orbFrameId) {
+    orbFrameId = requestAnimationFrame(updateBackgroundOrbs);
+  }
+  });

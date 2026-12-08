@@ -45,3 +45,6 @@ cd Confession-oracle - python app.py
 https://github.com/SeakMengs/Confession-Web (MONGODB)
 
 https://piccalil.li/blog/a-pragmatic-guide-to-modern-css-colours-part-two/(CSS)
+https://www.andrewparson.co.uk/creating-a-dynamic-radial-gradient-background-that-follows-the-mouse/(css)
+https://codepen.io/chalarangelo/pen/MWMdMaX(css)
+https://clickclickclick.click/#16da3983b60e04be829177ab5f5d123e (ideas)

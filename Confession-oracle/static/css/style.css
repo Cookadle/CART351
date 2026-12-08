@@ -1,10 +1,13 @@
 :root {
-  --bg: #0a0a0a;
-  --text: #d8d2c4;
-  --muted: #7d786d;
-  --line: #3a3733;
-  --fade-time: 0.9s;
-  /* how long a stage takes to fade */
+--bg: #080612;       
+--bg-top: #1a0d2e;      
+--bg-bottom: #071326;   
+--text: #d8d2c4;        
+--muted: #8b8696;       
+--line: #342d46;        
+--fade-time: 0.9s;      
+--mx: 50%;
+  --my: 50%;
 }
 
 * {
@@ -20,9 +23,26 @@ body {
   justify-content: center;
   align-items: center;
   background-color: var(--bg);
+  background: linear-gradient(160deg, var(--bg-top) 0%, #100e24 52%, var(--bg-bottom) 100%);
+  background-attachment: fixed;
   color: var(--text);
   font-family: "Roboto", sans-serif;
-  line-height: 1.6;
+  line-height: 1.6;background-color: var(--bg);
+  background-image:
+    /*orb 1 follow pointer */
+    radial-gradient(
+      420px circle at var(--mx) var(--my),
+      rgba(139, 92, 246, 0.22),
+      transparent 65%
+    ),
+    /*orb 2 drifts opposite way*/
+    radial-gradient(
+      540px circle at calc(100% - var(--mx)) calc(100% - var(--my) * 0.6),
+      rgba(29, 78, 216, 0.20),
+      transparent 70%
+    ),
+    linear-gradient(160deg, var(--bg-top) 0%, #100e24 52%, var(--bg-bottom) 100%);
+  background-attachment: fixed;
 }
 
 /*STAGE*/
