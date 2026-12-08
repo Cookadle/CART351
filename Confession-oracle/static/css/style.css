@@ -107,7 +107,7 @@ button {
   transition: background-color 0.25s, color 0.25s;
 }
 
-button:hover {
+button:hover:not(:disabled) {
   background-color: #3a3a3a;
 }
 
@@ -129,4 +129,20 @@ footer {
   width: 100%;
   max-width: 560px;    
   text-align: center;
+}
+.toll-scroll { /*terms and conditions*/
+  height: 240px;
+  overflow-y: scroll;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  text-align: left;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
 }

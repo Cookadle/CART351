@@ -11,6 +11,7 @@ Inspired by the rumour where Skyla shared a story on how chatgpt was reading tea
 
 Also inspired by my previous project to do list where the data of the user and the experience is didacted by the user info rather than the web.
 
+Your data is the toll.You cannot receive without giving
 
 
 TO ADD

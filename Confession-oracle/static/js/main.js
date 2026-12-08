@@ -4,11 +4,14 @@ const confessionInput = document.getElementById("confession-input");
 const statusMessage = document.getElementById("status-message");
 const oracleButton = document.getElementById("oracle-button");
 const oracleOutput = document.getElementById("oracle-output");
+const tollScroll = document.getElementById("toll-scroll");//scrolling terms
+const tollHint = document.getElementById("toll-hint");//finsih scrolling aka arrived to end
+const agreeBtn = document.getElementById("agree-btn"); //
 
 //stage get put into list
 const stages = document.querySelectorAll(".stage");
 
-//STAGE SWITCHING
+//stage switch
 function showStage(name) {
     stages.forEach((stage) => {
 
@@ -16,9 +19,52 @@ function showStage(name) {
     });
 }
 
-//Enter btn +jump into confession
+//secret data 
+const collected = {
+    toll: {
+        time_spent_ms: 0,
+        scroll_events: 0,
+        scrolled_up: 0
+    }
+};
+
+let tollStartTime = null;
+
+// enter button
 if (enterBtn) {
     enterBtn.addEventListener("click", () => {
+        tollStartTime = Date.now();
+        showStage("toll");
+    });
+}
+
+//term scrolling/agree >track reading from user
+if (tollScroll && agreeBtn) {
+    let lastScrollTop = 0;
+
+    tollScroll.addEventListener("scroll", () => {
+        collected.toll.scroll_events++; //scroll movement counted for data
+        //count times user scrolled back up
+        if (tollScroll.scrollTop < lastScrollTop) {
+            collected.toll.scrolled_up++;
+        }
+        lastScrollTop = tollScroll.scrollTop;
+
+        const atBottom =
+            tollScroll.scrollTop + tollScroll.clientHeight >= tollScroll.scrollHeight - 5;
+
+        if (atBottom) {
+            agreeBtn.disabled = false; // unlock agree button once hit bottom terms
+            if (tollHint) {
+                tollHint.textContent = "You have reached the end.";
+            }
+        }
+    });
+
+    agreeBtn.addEventListener("click", () => {
+        //clculate total milliseconds spent on terms
+        collected.toll.time_spent_ms = Date.now() - tollStartTime;
+        console.log("Secret data:", collected);
         showStage("confession");
     });
 }
@@ -76,15 +122,15 @@ if (oracleButton && oracleOutput) {
 
             if (response.status === 200) {
                 const quote = document.createElement("blockquote");
-        quote.className = "oracle-confession";
-        quote.textContent = data.text;
+                quote.className = "oracle-confession";
+                quote.textContent = data.text;
 
-        const echoes = document.createElement("small");
-        echoes.textContent = "Echoed " + data.times_given + " time(s)";
+                const echoes = document.createElement("small");
+                echoes.textContent = "Echoed " + data.times_given + " time(s)";
 
-        oracleOutput.textContent = "";
-        oracleOutput.appendChild(quote);
-        oracleOutput.appendChild(echoes);
+                oracleOutput.textContent = "";
+                oracleOutput.appendChild(quote);
+                oracleOutput.appendChild(echoes);
             } else {
                 oracleOutput.textContent = data.error || "Could not reach thy oracle.";
             }
