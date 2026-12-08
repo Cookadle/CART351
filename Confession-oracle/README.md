@@ -19,6 +19,7 @@ Adding aN experience(more interactive and less straight foward) where the user i
 
 
 Any AI usage will be cited and added  here and their purpose.Others sources as well.
+Terms of Exchange are General Terms and Conditionss that were adapted to the Oracle.AI was used to write the lenghty paragraph
 Docstrings - https://www.geeksforgeeks.org/python/python-docstrings/
 Tarot game on steam - https://store.steampowered.com/app/3582900/Mama_Nyahs_House_of_Tarot/
 Tarot card game code - https://github.com/DevinReid/Tarot_Generate_Arcade (deck.py,draw.py,fetch.py,game.py)
