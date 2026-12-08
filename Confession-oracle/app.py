@@ -48,34 +48,68 @@ def confess():
         "text": text,
         "timestamp": datetime.now().isoformat(), #date/time confess was submitted
         "times_given": 0, #counter 4 future oracle response
-        "ratings": [], #list user accuracy ratings like 87% ou our ratings are real
+        "ratings": [], #might not need it......
         "metadata": data.get("metadata", {}),
     }
 
-    confessions.insert_one(new_confession)
-
-    return jsonify({"status": "saved", "id": new_confession["id"]}), 201
+    result = confessions.insert_one(new_confession)
+#send string id back so will exclude own confession
+    return jsonify({"status": "saved", "id": str(result.inserted_id)}), 201
 
 @app.route("/oracle", methods=["GET"])
 def oracle():
     """Return a confession from saved data and increment amount of times it was given back."""
+    my_id = request.args.get("exclude")
+    all_docs = list(confessions.find({}))
+# skip user confession if we have id
+    pool = []
+    for doc in all_docs:
+        if my_id and str(doc["_id"]) == my_id:
+            continue
+        pool.append(doc)
 
-    saved_confessions = list(confessions.find({}, {"_id": 0}))
+    if len(pool) == 0:
+        return jsonify({"error": "No one else has confessed yet."}), 404
 
-    if not saved_confessions:                                               
-        return jsonify({"error": "No confessions yet"}), 404
-    
-    chosen = random.choice(saved_confessions)#chose random confession
-    updated_times_given = chosen.get("times_given", 0) + 1 #become echoes times 
+    chosen = random.choice(pool) # chose random confession
+    new_times_given = chosen.get("times_given", 0) + 1
 
     confessions.update_one(
-        {"id": chosen["id"]},
-        {"$set": {"times_given": updated_times_given}},
+        {"_id": chosen["_id"]},
+        {"$set": {"times_given": new_times_given}}
     )
 
-    chosen["times_given"] = updated_times_given
-    return jsonify(chosen), 200
+    return jsonify({
+        "id": str(chosen["_id"]),
+        "text": chosen["text"],
+        "times_given": new_times_given,
+    }), 200
 
+@app.route("/wall", methods=["GET"])
+def wall():
+   #get confessions for floating wall
+
+    now = datetime.now()
+    docs = confessions.find({}, {"text": 1, "times_given": 1, "timestamp": 1}).sort("timestamp", -1).limit(60)
+    items = []
+    for d in docs:
+        age_hours = 0
+        if "timestamp" in d:
+            try:
+                made_at = datetime.fromisoformat(d["timestamp"])
+                diff = now - made_at
+                age_hours = round(diff.total_seconds() / 3600, 1)
+            except (KeyError, ValueError):
+                age_hours = 0
+
+        times = d.get("times_given", 0)
+        items.append({
+            "text": d["text"],
+            "times_given": times,
+            "age_hours": age_hours,
+        })
+
+    return jsonify(items), 200
 
 
 @app.route("/")

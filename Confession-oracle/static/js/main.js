@@ -18,10 +18,13 @@ const offeringInput = document.getElementById("offering-input");
 const offeringStatus = document.getElementById("offering-status");
 const offeringBtn = document.getElementById("offering-btn");
 
+const wallBtn = document.getElementById("wall-btn");
+const wall = document.getElementById("wall");
+
 //stage get put into list
 const stages = document.querySelectorAll(".stage");
 
-//stage switch
+//stage/screen switch
 function showStage(name) {
     stages.forEach((stage) => {
 
@@ -40,8 +43,9 @@ const collected = {
 };
 
 let tollStartTime = null;
+let myId = null;//track user conf so not given back
 
-// enter button
+//enter button
 if (enterBtn) {
     enterBtn.addEventListener("click", () => {
         tollStartTime = Date.now();
@@ -106,6 +110,7 @@ if (confessionForm && confessionInput) { //CHECK form and date entered
 
             //confession saved and okay 
             if (response.status === 201) {
+                myId = data.id;
                 confessionInput.value = ""; //reset text 4 next confession
                 statusMessage.textContent = "";
                 showStage("oracle"); //move on to the next room
@@ -127,8 +132,8 @@ if (oracleButton && oracleOutput) {
         oracleOutput.textContent = "Listening to thy oracle...";
 
         try {
-            //fetch confession
-            const response = await fetch("/oracle");
+            //takeid so user dont receive own conf back
+            const response = await fetch("/oracle?exclude=" + myId);
             const data = await response.json();
 
             if (response.status === 200) {
@@ -142,6 +147,8 @@ if (oracleButton && oracleOutput) {
                 oracleOutput.textContent = "";
                 oracleOutput.appendChild(quote);
                 oracleOutput.appendChild(echoes);
+                oracleButton.disabled = true; //limit 1 reading per conf aka block oracle after 1 conf
+                wallBtn.hidden = false;
             } else {
                 oracleOutput.textContent = data.error || "Could not reach thy oracle.";
             }
@@ -213,22 +220,59 @@ if (offeringBtn && offeringInput) {
 
 
 // https://codepen.io/chalarangelo/pen/MWMdMaX
-let orbFrameId = null;
-let targetX = 50;
-let targetY = 50;
+// move background gradient orbs with mouse
+window.addEventListener("mousemove", (event) => {
+    const x = (event.clientX / window.innerWidth) * 100;
+    const y = (event.clientY / window.innerHeight) * 100;
 
-function updateBackgroundOrbs() {
-  document.documentElement.style.setProperty("--mx", `${targetX.toFixed(1)}%`);
-  document.documentElement.style.setProperty("--my", `${targetY.toFixed(1)}%`);
-  orbFrameId = null; 
+    document.documentElement.style.setProperty("--mx", x.toFixed(1) + "%");
+    document.documentElement.style.setProperty("--my", y.toFixed(1) + "%");
+});
+
+//wall>fetch confessions Flask > draw them floating text.
+async function loadWall() {
+   const response = await fetch("/wall");
+    const items = await response.json();
+
+    wall.textContent = "";
+
+    for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        const el = document.createElement("div");
+        el.className = "wall-text";
+        el.textContent = item.text;
+
+        //size text grows time given away
+        let size = 0.9 + item.times_given * 0.3;
+        if (size > 3) {
+            size = 3;
+        }
+        el.style.fontSize = size + "rem";
+
+        //old conf fade over hours
+        let fade = 1 - item.age_hours / 48;
+        if (fade < 0.15) {
+            fade = 0.15;
+        }
+        el.style.opacity = fade;
+
+        //random position on screen
+        el.style.left = (5 + Math.random() * 65) + "%";
+        el.style.top = (5 + Math.random() * 80) + "%";
+
+        //drift random direction+speed and add delay
+        const dur = 6 + Math.random() * 8;
+        const delay = -(Math.random() * 8);
+        el.style.animationDuration = dur + "s";
+        el.style.animationDelay = delay + "s";
+
+        wall.appendChild(el);
+    }
 }
 
-window.addEventListener("mousemove", (event) => {
-  // Convert pixel coordinates into percentages of the viewport
-  targetX = (event.clientX / window.innerWidth) * 100;
-  targetY = (event.clientY / window.innerHeight) * 100;
-
-  if (!orbFrameId) {
-    orbFrameId = requestAnimationFrame(updateBackgroundOrbs);
-  }
-  });
+if (wallBtn && wall) {
+    wallBtn.addEventListener("click", async () => {
+        await loadWall();
+        wall.classList.add("visible");   //css fade it thank ya
+    });
+}
