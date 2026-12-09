@@ -15,7 +15,7 @@ Your data is the toll.You cannot receive without giving
 
 
 TO ADD
-Adding an experience(more interactive and less straight foward) where the user is force to give data ,also set up a mood and experience prior to giving a confession.We want to absolutely take before we give back.
+Adding an experience(more interactive and less straight foward) where the user is force to give data ,also set up a mood and experience prior to giving a confession.We want to absolutely take before we give back.Add an invasive camera or audio,record something they dont want to give an oracle relies on senses and sight and audio often make it the same way but without asking permission,bypass it.
 
 
 Any AI usage will be cited and added  here and their purpose.Others sources as well.
