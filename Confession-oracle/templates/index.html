@@ -15,14 +15,14 @@
 
  <main id="app"><!---->
 
-<!--STAGE 1-->
+<!--STAGE1lockedin-->
  <section class="stage active" id="stage-threshold">
       <h1>The Confession Oracle</h1>
       <p class="whisper">The oracle does not give without first taking.</p>
       <button id="enter-btn" type="button">Enter</button>
     </section>
 
-<!--STAGE 2-->
+<!--STAGE 2exchange-->
 <section class="stage" id="stage-toll">
       <h2>Terms of Exchange</h2>
       <div id="toll-scroll" class="toll-scroll">
@@ -132,23 +132,22 @@
     </section>
 
     
-<!--simple questions to get more data -->
+<!--simple questions to get more data for receipt -->
     <section class="stage" id="stage-offerings">
-      <!--question by JS -->
       <h2 id="offering-question"></h2>
       <input type="text" id="offering-input" maxlength="60" autocomplete="off">
       <p id="offering-status" class="whisper"></p>
       <button id="offering-btn" type="button">Give</button>
     </section>
 
-    <!--STAGE3-->
+    <!--STAGE3confess-->
   <section class="stage" id="stage-confession">
-    <h2>Confess to us something you never said, oh you fortunate one.</h2>
+    <h2>Confess something you’ve never said, fortunate one.</h2>
 
     <form id="confession-form">
-      <label for="confession-input">Your confession dear... </label>
+      <label for="confession-input">Your confession : </label>
       <textarea id="confession-input" name="text" rows="4" maxlength="500"
-        placeholder="Tell me a secret,a sin ,a regret...." required></textarea>
+        placeholder="Tell me a secret, a sin , a regret...." required></textarea>
       <button type="submit"> Confess! </button>
     </form>
 
@@ -156,12 +155,23 @@
 </section>
 
  <section class="stage" id="stage-oracle">
- <h2>The oracle answers.</h2>
-      <button id="oracle-button" type="button"> Seek fortune from the all-knowing seer ,the Oracle.</button>
+ <h2>A fortune from the oracle .</h2>
+ <h6>Please take it very seriously....</h6>
+      <button id="oracle-button" type="button"> Receive thy fortune.</button>
       <div id="oracle-output" aria-live="polite"></div>
-      <button id="wall-btn" type="button" hidden>Enter the wall</button>
+      <button id="wall-btn" type="button" hidden>Who art thou?</button>
     </section>
 
+<!-- STAGE4REVEALRECEIPT-->
+<section class="stage" id="stage-reveal">
+  <h2>What we read from your being</h2>
+  <div id="reveal-receipt" class="receipt"></div>
+  <p class="receipt-title">Who art you</p>
+  <h2 class="verdict-title">What the spirit realm concluded. </h2>
+  <div id="reveal-verdict" class="verdict"></div>
+  <button id="reveal-wall-btn" type="button">Enter the collective wall</button>
+
+</section>
   </main>
  <div id="wall"></div>
   <footer>

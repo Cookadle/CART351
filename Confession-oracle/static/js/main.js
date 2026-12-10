@@ -21,8 +21,15 @@ const offeringBtn = document.getElementById("offering-btn");
 const wallBtn = document.getElementById("wall-btn");
 const wall = document.getElementById("wall");
 
+const revealReceipt = document.getElementById("reveal-receipt");
+const revealVerdict = document.getElementById("reveal-verdict");
+const revealWallBtn = document.getElementById("reveal-wall-btn");
+
 //stage get put into list
 const stages = document.querySelectorAll(".stage");
+
+////////////CONST END////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 
 //stage/screen switch
 function showStage(name) {
@@ -44,6 +51,7 @@ const collected = {
 
 let tollStartTime = null;
 let myId = null;//track user conf so not given back
+let lineCount = 0;
 
 //enter button
 if (enterBtn) {
@@ -250,8 +258,8 @@ async function loadWall() {
         el.style.fontSize = size + "rem";
 
         //old conf fade over hours
-        let fade = 1 - item.age_hours / 48;
-        if (fade < 0.15) {
+        let fade = 1 - item.age_hours / 96;
+        if (fade < 0.15) {//forver stay
             fade = 0.15;
         }
         el.style.opacity = fade;
@@ -270,9 +278,80 @@ async function loadWall() {
     }
 }
 
-if (wallBtn && wall) {
-    wallBtn.addEventListener("click", async () => {
+//reading
+function addLine(parent, text) {
+    const p = document.createElement("p");
+    p.textContent = text;
+    p.style.animationDelay = (lineCount * 0.65) + "s";
+    lineCount++;
+    parent.appendChild(p);
+}
+
+function buildReveal() {
+    revealReceipt.textContent = "";
+    revealVerdict.textContent = "";
+    lineCount = 0;
+
+    const toll = collected.toll;
+    const offerings = collected.offerings;
+
+    //receipt is what was took from user
+    addLine(revealReceipt, "Terms time: " + toll.time_spent_s + "s | Scrolls: " + toll.scroll_events + " | Scroll-ups: " + toll.scrolled_up);
+
+    let totalHesitation = 0;
+    let longest = null;
+
+    offerings.forEach((item, i) => {
+        addLine(revealReceipt, "#" + (i + 1) + ": \u201C" + item.answer + "\u201D (" + item.hesitation_s + "s)");
+        totalHesitation += item.hesitation_s;
+        if (!longest || item.hesitation_s > longest.hesitation_s) {
+            longest = item;
+        }
+    });
+
+    addLine(revealReceipt, "Total hesitation: " + totalHesitation.toFixed(1) + "s");
+
+    //verdict pre programmed based on time spent
+
+   if (toll.time_spent_s < 15) {
+        addLine(revealVerdict, "You skimmed through the terms tsk tsk tsk....You sign first and worry later? Don't come back crying once we expose you.");
+
+    } else if (toll.time_spent_s > 90) {
+        addLine(revealVerdict, "You lingered on the terms,smart one.....");
+    }
+else {
+    addLine(revealVerdict, "I guessed you read enough to be informed....");
+}
+    if (toll.scrolled_up === 0) {
+
+    addLine(revealVerdict, "You never scrolled back up. Very scary...");
+} else {
+    addLine(revealVerdict, "You scrolled back up. Why?");
+}
+
+    if (offerings.length > 0) {
+        addLine(revealVerdict, "You called yourself \u201C" + offerings[0].answer + "\u201D. The oracle highly doubts it.");
+    }
+
+    if (longest) {
+        addLine(revealVerdict, "Longest pause: " + longest.hesitation_s + "s. That is where you hesitated the most it seems...");
+    }
+
+    const certainty = (90 + Math.random() * 9.9).toFixed(1);
+    addLine(revealVerdict, "Oracle accuracy: " + certainty + "%. The oracle is rarely wrong.");
+}
+
+// oracle to stats
+if (wallBtn) {
+    wallBtn.addEventListener("click", () => {
+        buildReveal();
+        showStage("reveal");
+    });
+}
+// to the wall after 
+if (revealWallBtn && wall) {
+    revealWallBtn.addEventListener("click", async () => {
         await loadWall();
-        wall.classList.add("visible");   //css fade it thank ya
+        wall.classList.add("visible");
     });
 }
