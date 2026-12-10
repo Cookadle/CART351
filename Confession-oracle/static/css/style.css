@@ -28,17 +28,11 @@ body {
   font-family: "Roboto", sans-serif;
   line-height: 1.6;
   background-image:
-    /*orb 1 follow pointer */
+    /*orb follow pointer */
     radial-gradient(
       420px circle at var(--mx) var(--my),
       rgba(139, 92, 246, 0.22),
       transparent 65%
-    ),
-    /*orb 2 drifts opposite way*/
-    radial-gradient(
-      540px circle at calc(100% - var(--mx)) calc(100% - var(--my) * 0.6),
-      rgba(29, 78, 216, 0.20),
-      transparent 70%
     ),
     linear-gradient(160deg, var(--bg-top) 0%, #100e24 52%, var(--bg-bottom) 100%);
   background-attachment: fixed;
