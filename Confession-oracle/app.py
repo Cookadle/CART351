@@ -102,7 +102,7 @@ def wall():
             except (KeyError, ValueError):
                 age_hours = 0
 
-        times = d.get("times_given", 0)
+        times = d.get("times_given", 0)#size
         items.append({
             "text": d["text"],
             "times_given": times,
