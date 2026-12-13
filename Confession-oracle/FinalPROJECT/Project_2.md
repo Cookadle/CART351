@@ -46,7 +46,7 @@ I thought to add more data collection. Giving a fortune and receiving one is sim
 
 <br>
 
-Once the tools and offering question were established as their own stage, I ran the app from start to finish and realised I need a final stage and idea. How can I evaluate and read the user beyond a random confession? I could have used an API that correlates certain words to certain emotions or beliefs, but that felt very straining. When my parents receive readings, they get a paper back with instructions on what to watch out for, what numbers to avoid, chakra blockages, etc. The receipt follows the same principles, but instead your behaviour gets read and analysed based on the hidden data.
+Once the toll and offering question were established as their own stage, I ran the app from start to finish and realised I need a final stage and idea. How can I evaluate and read the user beyond a random confession? I could have used an API that correlates certain words to certain emotions or beliefs, but that felt very straining. When my parents receive readings, they get a paper back with instructions on what to watch out for, what numbers to avoid, chakra blockages, etc. The receipt follows the same principles, but instead your behaviour gets read and analysed based on the hidden data.
 
 <br>
 
